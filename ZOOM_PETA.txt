@@ -1,0 +1,1 @@
+Peta 2024, 2025, 2026 sudah disesuaikan agar dapat zoom out lebih jauh. minZoom diubah dari 13 menjadi 8 pada resources/qgis2web.js.

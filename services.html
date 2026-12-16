@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <title>Peta WebGIS | SIG Kabupaten Batang</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistem Informasi Geografis Kepadatan Penduduk Kabupaten Batang Tahun 2024–2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/sig-custom.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container-fluid bg-primary px-5 d-none d-lg-block sig-topbar">
+        <div class="row gx-0">
+            <div class="col-lg-8 text-center text-lg-start">
+                <div class="d-inline-flex align-items-center" style="height:40px">
+                    <span class="text-white small"><i class="fas fa-map-marked-alt me-2"></i>SISTEM INFORMASI GEOGRAFIS
+                        KABUPATEN BATANG</span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end"><span class="text-white small">JAWA TENGAH · INDONESIA</span>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0 sig-navbar">
+            <a href="index.html" class="navbar-brand p-0">
+                <h1 class="m-0"><i class="fas fa-map-marked-alt me-2"></i>BATANG<span class="sig-brand-light">GIS</span>
+                </h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse"><span class="fa fa-bars"></span></button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0"><a href="index.html" class="nav-item nav-link ">Beranda</a><a
+                        href="about.html" class="nav-item nav-link ">Tentang SIG</a><a href="services.html"
+                        class="nav-item nav-link active">Peta WebGIS</a><a href="blog.html"
+                        class="nav-item nav-link ">Data & Metode</a><a href="contact.html"
+                        class="nav-item nav-link ">Informasi</a></div>
+                <a href="services.html#peta" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">Lihat Peta</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container-fluid bg-breadcrumb sig-page-hero">
+        <div class="container text-center py-5" style="max-width:950px">
+            <h1 class="text-white display-5 mb-3">Peta WebGIS Kabupaten Batang</h1>
+            <p class="text-white-50 mb-3">Visualisasi spasial kepadatan penduduk berdasarkan tahun pengamatan.</p>
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                <li class="breadcrumb-item active text-white">Peta WebGIS</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="container-fluid py-5" id="peta">
+        <div class="container py-3">
+            <div class="text-center mb-4">
+                <h5 class="section-title px-3">Peta Interaktif</h5>
+                <h2>Peta Kepadatan Penduduk Kabupaten Batang</h2>
+                <p class="text-muted">Pilih tahun peta yang ingin ditampilkan.</p>
+            </div>
+            <div class="sig-map-toolbar">
+                <div><small>WILAYAH PENELITIAN</small><strong>Kabupaten Batang, Provinsi Jawa Tengah</strong></div>
+                <div class="d-flex align-items-center gap-2 flex-wrap"><label>Tahun:</label>
+                    <div class="sig-year-tabs" id="tahunPeta" role="group" aria-label="Pilih tahun peta">
+                        <button type="button" data-tahun="2024">2024</button>
+                        <button type="button" data-tahun="2025">2025</button>
+                        <button type="button" data-tahun="2026" class="active">2026</button>
+                    </div><a id="tautanPetaBaru" class="btn btn-outline-primary rounded-pill px-3 py-2"
+                        href="peta/2026/index.html" target="_blank" rel="noopener"><i
+                            class="fas fa-external-link-alt me-2"></i>Buka Peta Penuh</a>
+                </div>
+            </div>
+            <div class="sig-map-shell sig-map-large">
+                <iframe id="mapFrame" src="peta/2026/index.html"
+                    title="Peta interaktif kepadatan penduduk Kabupaten Batang">
+                </iframe>
+            </div>
+            <div class="sig-map-stats" id="ringkasPeta"></div>
+            <p class="small text-muted mt-3"><i class="fas fa-info-circle me-2 text-primary"></i>Gunakan kontrol layer
+                dan legenda pada peta QGIS2Web untuk melihat informasi tematik. Peta akan menyesuaikan dengan file hasil
+                ekspor yang kamu pasang.</p>
+
+        </div>
+    </div>
+
+    <footer class="container-fluid footer-sig py-5">
+        <div class="container text-center">
+            <a href="index.html" class="footer-brand"><i class="fas fa-map-marked-alt me-2"></i>BATANGGIS</a>
+            <p class="text-white-50 mt-3 mb-2">Sistem Informasi Geografis Kepadatan Penduduk Berdasarkan Luas Wilayah di
+                Kabupaten Batang Tahun 2024–2026.</p>
+            <small class="text-white-50">© 2026 · Proyek Sistem Informasi Geografis</small>
+        </div>
+    </footer>
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/kepadatan-data.js"></script>
+    <script src="js/sig.js"></script>
+</body>
+
+</html>

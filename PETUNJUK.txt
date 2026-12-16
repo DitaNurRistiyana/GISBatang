@@ -1,0 +1,33 @@
+WEBGIS SIG KEPADATAN PENDUDUK KABUPATEN BATANG
+
+ISI WEBSITE
+- index.html: Beranda
+- about.html: Tentang SIG
+- services.html: Peta WebGIS
+- blog.html: Data dan Metode
+- contact.html: Informasi Penelitian
+- css/sig-custom.css: penyesuaian tampilan SIG
+- js/sig.js: pilihan tahun peta
+- peta/2024, peta/2025, peta/2026: lokasi peta hasil ekspor QGIS2Web per tahun
+
+CARA MENJALANKAN
+1. Ekstrak ZIP.
+2. Buka folder Travela di VS Code.
+3. Jalankan index.html dengan Live Server.
+4. Internet diperlukan untuk Google Fonts, ikon, Bootstrap CDN, dan tile OpenStreetMap.
+
+CARA MENGGANTI PETA DENGAN HASIL QGIS2WEB
+1. Buka hasil ekspor QGIS2Web tahun yang diinginkan.
+2. Salin seluruh isi ekspor (index.html, images jika ada, layers, resources, styles, dan file JS/CSS pendukung) ke folder tahun terkait:
+   - peta/2024/
+   - peta/2025/
+   - peta/2026/
+3. Ganti file placeholder index.html dengan index.html hasil ekspor QGIS2Web.
+4. Pastikan folder dan file pendukung ikut tersalin dan struktur relatif ekspor tidak berubah.
+5. Jalankan ulang Live Server. Pilihan tahun di halaman Beranda dan Peta WebGIS akan membuka folder tahun masing-masing.
+
+CATATAN
+- Folder peta/2024, peta/2025, dan peta/2026 berisi hasil ekspor QGIS2Web.
+- Pastikan angka, kelas kepadatan, legenda, dan sumber statistik berasal dari data penelitian dan hasil pengolahan QGIS.
+- Jika ekspor QGIS2Web kamu hanya punya folder 2025 dan 2026, tetap bisa digunakan untuk dua tahun tersebut. Folder 2024 disediakan sebagai tempat memasukkan ekspor 2024.
+- Pertahankan nama folder tahun agar pilihan tahun di website berfungsi.

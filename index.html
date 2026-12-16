@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <title>Beranda | SIG Kabupaten Batang</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistem Informasi Geografis Kepadatan Penduduk Kabupaten Batang">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/sig-custom.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container-fluid bg-primary px-5 d-none d-lg-block sig-topbar">
+        <div class="row gx-0">
+            <div class="col-lg-8 text-center text-lg-start">
+                <div class="d-inline-flex align-items-center" style="height:40px">
+                    <span class="text-white small"><i class="fas fa-map-marked-alt me-2"></i>SISTEM INFORMASI GEOGRAFIS
+                        KABUPATEN BATANG</span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end"><span class="text-white small">JAWA TENGAH · INDONESIA</span>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0 sig-navbar">
+            <a href="index.html" class="navbar-brand p-0">
+                <h1 class="m-0"><i class="fas fa-map-marked-alt me-2"></i>BATANG<span class="sig-brand-light">GIS</span>
+                </h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse"><span class="fa fa-bars"></span></button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0"><a href="index.html" class="nav-item nav-link active">Beranda</a><a
+                        href="about.html" class="nav-item nav-link ">Tentang SIG</a><a href="services.html"
+                        class="nav-item nav-link ">Peta WebGIS</a><a href="blog.html" class="nav-item nav-link ">Data &
+                        Metode</a><a href="contact.html" class="nav-item nav-link ">Informasi</a></div>
+                <a href="services.html#peta" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">Lihat Peta</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container-fluid p-0">
+        <div class="sig-home-hero">
+            <div class="sig-hero-shade"></div>
+            <div class="container sig-hero-content">
+                <span class="sig-kicker"><i class="fas fa-globe-asia me-2"></i>SISTEM INFORMASI GEOGRAFIS</span>
+                <h2>KEPADATAN PENDUDUK<br><span>KABUPATEN BATANG</span></h2>
+                <p>Visualisasi kepadatan penduduk berdasarkan luas wilayah di Kabupaten Batang untuk tahun 2024, 2025,
+                    dan 2026.</p>
+                <a href="services.html#peta" class="btn btn-primary rounded-pill py-3 px-5 mt-2">Jelajahi Peta <i
+                        class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+            <div class="sig-hero-foot"><span>BATANG · JAWA TENGAH</span><span>PERIODE DATA 2024—2026</span></div>
+        </div>
+    </div>
+
+    <div class="container-fluid py-5">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h5 class="section-title px-3">Tentang Penelitian</h5>
+                <h2 class="mb-3">Mengenal Kepadatan Penduduk</h2>
+                <p class="text-muted mx-auto sig-intro">WebGIS menyajikan informasi geografis kepadatan penduduk
+                    berdasarkan luas wilayah pada setiap kecamatan di Kabupaten Batang.</p>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <div class="sig-white-card h-100">
+                        <h4 class="text-primary mb-3">Sistem Informasi Geografis Kabupaten Batang</h4>
+                        <p>Website ini dirancang sebagai media penyajian informasi spasial untuk melihat dan memahami
+                            variasi kepadatan penduduk di wilayah Kabupaten Batang. Informasi ditampilkan melalui peta
+                            interaktif dan data penelitian.</p>
+                        <p class="mb-0">Pengguna dapat memilih tahun pengamatan 2024, 2025, atau 2026 untuk melihat peta
+                            yang telah disiapkan dari hasil pengolahan QGIS.</p>
+                        <a href="about.html" class="btn btn-outline-primary rounded-pill mt-4 px-4">Selengkapnya</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="sig-formula-card h-100">
+                        <span class="sig-mini-label">METODE PERHITUNGAN</span>
+                        <div class="sig-formula">D = P / L</div>
+                        <h4>Rumus Kepadatan Penduduk</h4>
+                        <div class="sig-definition"><b>D</b><span>Kepadatan penduduk (jiwa/km²)</span></div>
+                        <div class="sig-definition"><b>P</b><span>Jumlah penduduk (jiwa)</span></div>
+                        <div class="sig-definition"><b>L</b><span>Luas wilayah (km²)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid sig-soft-section py-5" id="peta-ringkas">
+        <div class="container py-3">
+
+            <div class="text-center mb-4">
+                <h5 class="section-title px-3">Visualisasi Spasial</h5>
+                <h2>Peta Kepadatan Penduduk Kabupaten Batang</h2>
+                <p class="text-muted">
+                    Peta interaktif kepadatan penduduk tahun 2024, 2025, dan 2026.
+                </p>
+            </div>
+
+            <div class="sig-map-toolbar">
+                <div><small>WILAYAH PENELITIAN</small><strong>Kabupaten Batang, Provinsi Jawa Tengah</strong></div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <label>Tahun:</label>
+                    <div class="sig-year-tabs" id="tahunPetaHome" role="group" aria-label="Pilih tahun peta">
+                        <button type="button" data-tahun="2024">2024</button>
+                        <button type="button" data-tahun="2025">2025</button>
+                        <button type="button" data-tahun="2026" class="active">2026</button>
+                    </div>
+                    <a id="tautanPetaHome" class="btn btn-outline-primary rounded-pill px-3 py-2"
+                        href="peta/2026/index.html" target="_blank" rel="noopener"><i
+                            class="fas fa-external-link-alt me-2"></i>Buka Peta Penuh</a>
+                </div>
+            </div>
+
+            <!-- Tempat menampilkan peta -->
+            <div class="sig-map-shell">
+                <iframe id="mapFrameHome" src="peta/2026/index.html"
+                    title="Peta Kepadatan Penduduk Kabupaten Batang">
+                </iframe>
+            </div>
+
+            <div class="sig-map-stats" id="ringkasHome"></div>
+
+
+            <div class="text-center mt-4">
+                <a href="services.html#peta" class="btn btn-primary rounded-pill px-4 py-2">
+                    Buka Peta Lengkap
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container-fluid py-5">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h5 class="section-title px-3">Informasi Utama</h5>
+                <h2>Komponen Penelitian</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="sig-feature"><i class="fas fa-users"></i>
+                        <h5>Jumlah Penduduk</h5>
+                        <p>Data jumlah penduduk pada setiap kecamatan sesuai tahun pengamatan.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="sig-feature"><i class="fas fa-map"></i>
+                        <h5>Luas Wilayah</h5>
+                        <p>Informasi luas wilayah kecamatan dalam satuan kilometer persegi.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="sig-feature"><i class="fas fa-layer-group"></i>
+                        <h5>Peta Tematik</h5>
+                        <p>Visualisasi hasil perhitungan kepadatan penduduk melalui peta SIG.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="container-fluid footer-sig py-5">
+        <div class="container text-center">
+            <a href="index.html" class="footer-brand"><i class="fas fa-map-marked-alt me-2"></i>BATANGGIS</a>
+            <p class="text-white-50 mt-3 mb-2">Sistem Informasi Geografis Kepadatan Penduduk Berdasarkan Luas Wilayah di
+                Kabupaten Batang Tahun 2024–2026.</p>
+            <small class="text-white-50">© 2026 · Proyek Sistem Informasi Geografis</small>
+        </div>
+    </footer>
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/kepadatan-data.js"></script>
+    <script src="js/sig.js"></script>
+</body>
+
+</html>
