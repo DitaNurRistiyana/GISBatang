@@ -31,7 +31,7 @@ jsonSource_2025_0.addFeatures(features_2025_0);var lyr_2025_0 = new ol.layer.Vec
 
 lyr_2025_0.setVisible(true);
 var layersList = [baseLayer,lyr_2025_0];
-lyr_2025_0.set('fieldAliases', {'WADMKC': 'WADMKC', 'WADMKK': 'WADMKK', 'WADMPR': 'WADMPR', '2025': '2025', 'luaskm2': 'luaskm2', 'jiwa/km2': 'jiwa/km2', });
+lyr_2025_0.set('fieldAliases', {'WADMKC': 'Kecamatan', 'WADMKK': 'Kabupaten', 'WADMPR': 'Provinsi', '2025': '2025', 'luaskm2': 'luaskm2', 'jiwa/km2': 'jiwa/km2', });
 lyr_2025_0.set('fieldImages', {'WADMKC': 'TextEdit', 'WADMKK': 'TextEdit', 'WADMPR': 'TextEdit', '2025': 'TextEdit', 'luaskm2': 'TextEdit', 'jiwa/km2': 'TextEdit', });
 lyr_2025_0.set('fieldLabels', {'WADMKC': 'inline label', 'WADMKK': 'inline label', 'WADMPR': 'inline label', '2025': 'inline label', 'luaskm2': 'inline label', 'jiwa/km2': 'inline label', });
 lyr_2025_0.on('precompose', function(evt) {
