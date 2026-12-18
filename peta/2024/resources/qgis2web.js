@@ -204,7 +204,11 @@ var onPointerMove = function(evt) {
                 } else {
                     highlightStyle = new ol.style.Style({
                         fill: new ol.style.Fill({
-                            color: '#ffff00'
+                            color: 'rgba(255, 255, 0, 0.45)'
+                        }),
+                        stroke: new ol.style.Stroke({
+                            color: '#ca8a04',
+                            width: 2
                         })
                     })
                 }

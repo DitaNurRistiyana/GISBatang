@@ -9,13 +9,18 @@ var createTextStyle = function(feature, resolution, labelText, labelFont,
         font: labelFont,
         text: labelText,
         textBaseline: "middle",
-        textAlign: "left",
-        offsetX: 8,
-        offsetY: 3,
+        textAlign: "center",
+        offsetX: 0,
+        offsetY: 0,
         placement: placement,
+        overflow: true,
         maxAngle: 0,
         fill: new ol.style.Fill({
           color: labelFill
+        }),
+        stroke: new ol.style.Stroke({
+          color: "rgba(255, 255, 255, 0.98)",
+          width: 4.5
         })
     });
 

@@ -19,15 +19,14 @@ var jsonSource_2026_0 = new ol.source.Vector({
     attributions: [new ol.Attribution({html: '<a href=""></a>'})],
 });
 jsonSource_2026_0.addFeatures(features_2026_0);var lyr_2026_0 = new ol.layer.Vector({
-                declutter: true,
+                declutter: false,
                 source:jsonSource_2026_0, 
                 style: style_2026_0,
     title: '2026<br />\
-    <img src="styles/legend/2026_0_0.png" />  104 - 467 <br />\
-    <img src="styles/legend/2026_0_1.png" />  467 - 829 <br />\
-    <img src="styles/legend/2026_0_2.png" />  829 - 1192 <br />\
-    <img src="styles/legend/2026_0_3.png" />  1192 - 1554 <br />\
-    <img src="styles/legend/2026_0_4.png" />  1554 - 1917 <br />'
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(74, 222, 128, 0.90)"></span>Rendah (285,5)</span><br />\
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(250, 204, 21, 0.90)"></span>Sedang (648)</span><br />\
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(249, 115, 22, 0.90)"></span>Padat (1.010,5)</span><br />\
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(215, 38, 38, 0.92)"></span>Sangat Padat (1.373)</span>'
         });
 
 lyr_2026_0.setVisible(true);

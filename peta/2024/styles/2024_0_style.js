@@ -1,54 +1,62 @@
 var size = 0;
 var placement = 'point';
 
-var style_2024_0 = function(feature, resolution){
-    var context = {
-        feature: feature,
-        variables: {}
-    };
-    var value = feature.get("jiwa/km2");
+function getFillColor2024(value) {
+    if (value === null || value === undefined || isNaN(value)) {
+        return 'rgba(226, 232, 240, 0.92)';
+    }
+    // Klasifikasi 4 kategori berdasarkan nilai tengah interval (250; 553,5; 857; 1.160,5; 1.464)
+    if (value <= 553.5) {
+        return 'rgba(74, 222, 128, 0.90)';  // Rendah (Hijau)
+    }
+    if (value <= 857) {
+        return 'rgba(250, 204, 21, 0.90)';  // Sedang (Kuning)
+    }
+    if (value <= 1160.5) {
+        return 'rgba(249, 115, 22, 0.90)';  // Padat (Oranye)
+    }
+    return 'rgba(215, 38, 38, 0.92)';       // Sangat Padat (Merah)
+}
+
+function getLabelFont2024(resolution) {
+    if (resolution <= 45) {
+        return '700 14px "Roboto", "Segoe UI", Arial, sans-serif';
+    }
+    if (resolution <= 120) {
+        return '700 12px "Roboto", "Segoe UI", Arial, sans-serif';
+    }
+    return '700 10px "Roboto", "Segoe UI", Arial, sans-serif';
+}
+
+var style_2024_0 = function(feature, resolution) {
+    var value = Number(feature.get("jiwa/km2"));
     var labelText = "";
-    size = 0;
-    var labelFont = "9.75px \'MS Shell Dlg 2\', sans-serif";
-    var labelFill = "rgba(0, 0, 0, 1)";
-    var textAlign = "left";
-    var offsetX = 8;
-    var offsetY = 3;
-    var placement = 'point';
-    if (feature.get("WADMKC") !== null) {
+    if (feature.get("WADMKC") !== null && feature.get("WADMKC") !== undefined) {
         labelText = String(feature.get("WADMKC"));
     }
-    if (value > 98.000000 && value <= 401.600000) {
-            style = [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(0,0,0,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0}), fill: new ol.style.Fill({color: 'rgba(240,249,232,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement)
-    })]
-                    } else if (value > 401.600000 && value <= 705.200000) {
-            style = [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(0,0,0,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0}), fill: new ol.style.Fill({color: 'rgba(186,228,188,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement)
-    })]
-                    } else if (value > 705.200000 && value <= 1008.800000) {
-            style = [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(0,0,0,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0}), fill: new ol.style.Fill({color: 'rgba(123,204,196,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement)
-    })]
-                    } else if (value > 1008.800000 && value <= 1312.400000) {
-            style = [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(0,0,0,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0}), fill: new ol.style.Fill({color: 'rgba(67,162,202,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement)
-    })]
-                    } else if (value > 1312.400000 && value <= 1616.000000) {
-            style = [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(0,0,0,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0}), fill: new ol.style.Fill({color: 'rgba(8,104,172,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement)
-    })]
-                    };
 
-    return style;
+    var fillColor = getFillColor2024(value);
+    var labelFont = getLabelFont2024(resolution);
+    var labelFill = 'rgba(15, 23, 42, 1)';
+
+    var polygonStyle = new ol.style.Style({
+        zIndex: 1,
+        stroke: new ol.style.Stroke({
+            color: 'rgba(15, 23, 42, 0.85)',
+            lineDash: null,
+            lineCap: 'butt',
+            lineJoin: 'miter',
+            width: 1.25
+        }),
+        fill: new ol.style.Fill({
+            color: fillColor
+        })
+    });
+
+    var labelStyle = new ol.style.Style({
+        zIndex: 100,
+        text: createTextStyle(feature, resolution, labelText, labelFont, labelFill, 'point')
+    });
+
+    return [polygonStyle, labelStyle];
 };

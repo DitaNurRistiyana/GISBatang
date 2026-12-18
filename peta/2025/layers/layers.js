@@ -19,15 +19,14 @@ var jsonSource_2025_0 = new ol.source.Vector({
     attributions: [new ol.Attribution({html: '<a href=""></a>'})],
 });
 jsonSource_2025_0.addFeatures(features_2025_0);var lyr_2025_0 = new ol.layer.Vector({
-                declutter: true,
+                declutter: false,
                 source:jsonSource_2025_0, 
                 style: style_2025_0,
     title: '2025<br />\
-    <img src="styles/legend/2025_0_0.png" />  104 - 475 <br />\
-    <img src="styles/legend/2025_0_1.png" />  475 - 846 <br />\
-    <img src="styles/legend/2025_0_2.png" />  846 - 1218 <br />\
-    <img src="styles/legend/2025_0_3.png" />  1218 - 1589 <br />\
-    <img src="styles/legend/2025_0_4.png" />  1589 - 1960 <br />'
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(74, 222, 128, 0.90)"></span>Rendah (289,5)</span><br />\
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(250, 204, 21, 0.90)"></span>Sedang (660,5)</span><br />\
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(249, 115, 22, 0.90)"></span>Padat (1.032)</span><br />\
+    <span class="sig-leg-item"><span class="sig-leg-box" style="background:rgba(215, 38, 38, 0.92)"></span>Sangat Padat (1.403,5)</span>'
         });
 
 lyr_2025_0.setVisible(true);
