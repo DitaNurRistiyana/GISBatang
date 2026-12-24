@@ -94,13 +94,32 @@
             </div>
         </div>
         <div class="sig-method-box mt-5">
-            <h3 class="mb-3">Rumus Perhitungan</h3>
-            <div class="sig-formula">D = P / L</div>
-            <p><b>D</b> = Kepadatan penduduk (jiwa/km²)</p>
-            <p><b>P</b> = Jumlah penduduk (jiwa)</p>
-            <p><b>L</b> = Luas wilayah (km²)</p>
-            <p class="mb-0 text-muted small">Hasil perhitungan digunakan untuk menyusun atribut dan klasifikasi peta
-                tematik. Pastikan satuan jumlah penduduk dan luas wilayah konsisten.</p>
+            <h3 class="mb-3">Rumus &amp; Metode Klasifikasi</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="sig-formula" style="font-size:24px">D = P / L</div>
+                    <p class="mb-1"><b>Kepadatan Penduduk</b></p>
+                    <p class="small text-muted mb-0"><b>D</b> = kepadatan (jiwa/km²), <b>P</b> = jumlah penduduk (jiwa), <b>L</b> = luas wilayah (km²).</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="sig-formula" style="font-size:20px">Kuantil (4/4/4/3)</div>
+                    <p class="mb-1"><b>Klasifikasi Peta Utama</b></p>
+                    <p class="small text-muted mb-0">Membagi 15 kecamatan secara merata ke 4 kelas warna; <i>Equal Interval</i> <code>(Maks − Min) / 4</code> tetap disajikan sebagai referensi perbandingan.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="sig-formula" style="font-size:20px">Nt = (Bb + Ba) / 2</div>
+                    <p class="mb-1"><b>Nilai Tengah (Midpoint)</b></p>
+                    <p class="small text-muted mb-0"><b>Bb</b> = batas bawah kelas, <b>Ba</b> = batas atas kelas pada masing-masing kategori.</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <h5 class="text-primary mb-2">Sumber Data</h5>
+            <ul class="small text-muted mb-0">
+                <li><b>Penduduk 2024:</b> BPS Kabupaten Batang, tabel Penduduk per Kecamatan di Kabupaten Batang (2024).</li>
+                <li><b>Penduduk 2025:</b> LPPD Kabupaten Batang TA 2025, Tabel 1.2 (Kabupaten Batang Dalam Angka 2026).</li>
+                <li><b>Penduduk 2026*:</b> Disdukcapil Kabupaten Batang, Profil Perkembangan Kependudukan Semester I 2026 (data administrasi kependudukan, bukan data BPS).</li>
+                <li><b>Luas wilayah:</b> BPS Kabupaten Batang, tabel Total Area (Hectare) 2018; dikonversi ke km² dengan membagi 100 dan digunakan konsisten untuk ketiga tahun. Nilai kepadatan menggunakan luas sebelum pembulatan 2 desimal (contoh: Batang 2024 = 139.492 ÷ 34,3454 = 4.061 jiwa/km²).</li>
+            </ul>
         </div>
 
     </div>
@@ -110,7 +129,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-2">
                 <div>
                     <h5 class="section-title px-3 mb-2">Tabel Data</h5>
-                    <h3 class="mb-0">Kepadatan Penduduk per Kecamatan</h3>
+                    <h3 class="mb-0">Hasil Klasifikasi Kepadatan Penduduk per Kecamatan</h3>
                 </div>
                 <div class="sig-year-tabs" id="tahunTabs" role="group" aria-label="Pilih tahun data">
                     <button type="button" data-tahun="2024">2024</button>
@@ -120,6 +139,7 @@
             </div>
 
             <div class="sig-stat-grid" id="statRingkas"></div>
+            <div class="mt-3" id="klasifikasiData"></div>
 
             <div class="sig-table-toolbar">
                 <div class="sig-search">
@@ -135,15 +155,16 @@
                 <table class="table sig-table" id="tabelKepadatan">
                     <thead>
                         <tr>
-                            <th>No</th>
-                            <th data-kunci="kecamatan">Kecamatan</th>
-                            <th data-kunci="luasKm2" class="text-end">Luas (km²)</th>
+                            <th>No.</th>
+                            <th data-kunci="kecamatan">Nama Kecamatan</th>
+                            <th data-kunci="luasKm2" class="text-end">Luas Wilayah (km²)</th>
+                            <th data-kunci="penduduk" class="text-end">Jumlah Penduduk</th>
                             <th data-kunci="kepadatan" class="text-end">Kepadatan (jiwa/km²)</th>
-                            <th data-kunci="penduduk" class="text-end">Penduduk (estimasi)</th>
-                            <th>Proporsi</th>
+                            <th data-kunci="kategori" class="text-center">Kategori Kepadatan</th>
                         </tr>
                     </thead>
                     <tbody id="isiTabel"></tbody>
+                    <tfoot id="kakiTabel"></tfoot>
                 </table>
             </div>
 

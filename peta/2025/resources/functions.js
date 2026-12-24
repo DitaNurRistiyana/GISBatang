@@ -1,9 +1,9 @@
 var createTextStyle = function(feature, resolution, labelText, labelFont,
-                               labelFill, placement) {
+                               labelFill, placement, strokeColor, strokeWidth) {
 
     if (feature.hide || !labelText) {
-        return; 
-    } 
+        return;
+    }
 
     var textStyle = new ol.style.Text({
         font: labelFont,
@@ -16,11 +16,11 @@ var createTextStyle = function(feature, resolution, labelText, labelFont,
         overflow: true,
         maxAngle: 0,
         fill: new ol.style.Fill({
-          color: labelFill
+            color: labelFill
         }),
         stroke: new ol.style.Stroke({
-          color: "rgba(255, 255, 255, 0.98)",
-          width: 4.5
+            color: strokeColor || "rgba(255, 255, 255, 0.96)",
+            width: typeof strokeWidth === "number" ? strokeWidth : 3.5
         })
     });
 

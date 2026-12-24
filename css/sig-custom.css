@@ -641,3 +641,99 @@ body {
         min-width: 100%;
     }
 }
+
+/* ===== Kartu Klasifikasi Equal Interval & Nilai Tengah ===== */
+.sig-class-formula {
+    background: #eef4fb;
+    border-left: 4px solid #173f70;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #1e293b;
+    margin-bottom: 14px;
+}
+
+.sig-class-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sig-class-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #173f70;
+    border-radius: 10px;
+    padding: 13px 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, .05);
+}
+
+.sig-class-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.sig-class-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.35);
+    flex-shrink: 0;
+}
+
+.sig-class-head strong {
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.sig-class-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.sig-class-range {
+    font-size: 12px;
+    color: #334155;
+    margin-bottom: 3px;
+}
+
+.sig-class-mid {
+    font-size: 12px;
+    color: #173f70;
+}
+
+.sig-cat-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    white-space: nowrap;
+}
+
+.sig-table-total td {
+    background: #f1f5f9;
+    border-top: 2px solid #173f70 !important;
+    color: #0f172a;
+}
+
+@media(max-width:991px) {
+    .sig-class-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:575px) {
+    .sig-class-grid {
+        grid-template-columns: 1fr;
+    }
+}
